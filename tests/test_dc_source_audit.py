@@ -51,10 +51,23 @@ class DcSourceAuditTest(unittest.TestCase):
         self.assertEqual([c['item'] for c in hard[29]['drops']],
                          ['HP/Generate'] * 5 + ['TP/Generate'] * 5)
         self.assertEqual(hard[32]['drops'][7]['item'], 'HP/Generate')
+        canadine = next(r for r in normal if r['name'] == 'Canadine')
+        for sid_index in (0, 1, 2, 3, 4, 5, 7, 8, 9):
+            self.assertEqual(canadine['drops'][sid_index]['item'], 'Psychic Barrier')
+        bulclaw = next(r for r in normal if r['name'] == 'Bulclaw')
+        for sid_index in (0, 2, 4, 6, 8):
+            self.assertEqual(bulclaw['drops'][sid_index]['item'], 'State/Maintenance')
+        ultimate = data['Ultimate']['monsters']['Episode 1']
+        bringer = next(r for r in ultimate if r['name'] == 'Dark Bringer')
+        for sid_index in (2, 9):
+            self.assertEqual(bringer['drops'][sid_index]['item'], 'Meteor Cudgel')
         for raw, expected in [('Dragonフレーム', 'Dragon Frame'),
                               ('ロックガン', 'Lockgun'),
                               ('ＨＰ/ジェネレイト', 'HP/Generate'),
-                              ('ＴＰ/ジェネレイト', 'TP/Generate')]:
+                              ('ＴＰ/ジェネレイト', 'TP/Generate'),
+                              ('サイキックバリア', 'Psychic Barrier'),
+                              ('キュア/ポイズン', 'State/Maintenance'),
+                              ('METEOR CUDGE', 'Meteor Cudgel')]:
             td = BeautifulSoup(f'<td>{raw}<br>1%</td>', 'html.parser').td
             self.assertEqual(parse_dc_cell(td)['item'], expected)
 
@@ -74,7 +87,8 @@ class DcSourceAuditTest(unittest.TestCase):
 
         names = json.loads((ROOT / 'i18n_names.json').read_text())
         lookup = build_translation_lookup(names['monsters'], names['items'], {})['items']
-        for item in ('Dragon Frame', 'Lockgun', 'HP/Generate', 'TP/Generate'):
+        for item in ('Dragon Frame', 'Lockgun', 'HP/Generate', 'TP/Generate',
+                     'Psychic Barrier', 'State/Maintenance', 'Meteor Cudgel'):
             for language in ('ja', 'zh'):
                 self.assertEqual(translate_name(item, lookup, language),
                                  names['items'][item][language])

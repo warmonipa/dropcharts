@@ -1229,27 +1229,27 @@ window.DROP_DATA_EN = {
             "name": "Canadine",
             "drops": [
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
@@ -1257,15 +1257,15 @@ window.DROP_DATA_EN = {
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               },
               {
-                "item": "Hunter's Shell",
+                "item": "Psychic Barrier",
                 "rate": "0.001144%"
               }
             ],
@@ -1781,7 +1781,7 @@ window.DROP_DATA_EN = {
             "name": "Bulclaw",
             "drops": [
               {
-                "item": "Cure/Poison",
+                "item": "State/Maintenance",
                 "rate": "0.122070%"
               },
               {
@@ -1789,7 +1789,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.122070%"
               },
               {
-                "item": "Cure/Poison",
+                "item": "State/Maintenance",
                 "rate": "0.122070%"
               },
               {
@@ -1797,7 +1797,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.122070%"
               },
               {
-                "item": "Cure/Poison",
+                "item": "State/Maintenance",
                 "rate": "0.122070%"
               },
               {
@@ -1805,7 +1805,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.122070%"
               },
               {
-                "item": "Cure/Poison",
+                "item": "State/Maintenance",
                 "rate": "0.122070%"
               },
               {
@@ -1813,7 +1813,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.122070%"
               },
               {
-                "item": "Cure/Poison",
+                "item": "State/Maintenance",
                 "rate": "0.122070%"
               },
               {
@@ -8275,7 +8275,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.000167%"
               },
               {
-                "item": "METEOR CUDGE",
+                "item": "Meteor Cudgel",
                 "rate": "0.036621%"
               },
               {
@@ -8305,7 +8305,7 @@ window.DROP_DATA_EN = {
                 "rate": "0.000167%"
               },
               {
-                "item": "METEOR CUDGE",
+                "item": "Meteor Cudgel",
                 "rate": "0.000262%"
               }
             ],

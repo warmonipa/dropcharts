@@ -31,6 +31,12 @@ chart; all three NGC languages were changed together.
 | 15 Cure unit cells | Shifted labels, e.g. CURE SHOCK where the table has Cure/Paralysis | Cure/Paralysis, Slow, Shock, Freeze as in newserv |
 | Very Hard Ep1 Canane / Viridia | Sense Plate | Smoking Plate |
 | 7 Very Hard Ep2 Flowen's Shield cells | Japanese `フロウウェンの鎧` | `フロウウェンの盾` |
+| Ep1 Dark Falz? & Ep2 Olga Flow? (all 4 difficulties) | Missing `dropRate` | `0%` (unobtainable stock boss drops) |
+| Normal Ep2 Hildeblue / Bluefull rate | `0.0%` (truncated) | `0.000000325963%` (`7/2147483648`) |
+
+NGC `drop.rate` stores conditional **RDR** (extracted from the first percentage in
+each source cell), not final per-kill DR. `chart-model.ts` computes `DR = DAR × RDR`
+for display and shows source RDR in the tooltip, matching DC rate handling.
 
 ## Differences kept
 

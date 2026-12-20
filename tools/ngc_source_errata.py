@@ -85,6 +85,23 @@ DROP_RATE_ERRATA = {
         for rate, names in _EP2_RATES.items()
         for name in names
     },
+    # Final bosses have 0% DAR in stock GC v3 (rare entries exist in ItemRT but
+    # cannot actually drop).
+    **{
+        (difficulty, "Episode 1", "Dark Falz?" if difficulty == "Ultimate" else "ダークファルス?"): ("", "0%")
+        for difficulty in ("Normal", "Hard", "Very Hard", "Ultimate")
+    },
+    **{
+        (difficulty, "Episode 2", "Olga Flow?" if difficulty == "Ultimate" else "オルガ・フロウ?"): ("", "0%")
+        for difficulty in ("Normal", "Hard", "Very Hard", "Ultimate")
+    },
+}
+
+# (difficulty, episode, source monster name, Section ID) -> (expected rate, corrected).
+# Normal Ep2 Hildeblue / Bluefull has stock RDR 7/2147483648 (0.000000325963%),
+# which the preserved HTML rounded down to 0.0%.
+CELL_RATE_ERRATA = {
+    ("Normal", "Episode 2", "ヒルデブルー", "Bluefull"): ("0.0%", "0.000000325963%"),
 }
 
 _NANO_DRAGON = ["sol", "tri", "tri", "sol", "sol", "tri", "sol", "sol", "sol", "tri"]
@@ -144,6 +161,14 @@ def apply(difficulty, parsed, lang):
         if cell.get("en", cell["item"]) != expected:
             raise ValueError(f"NGC erratum no longer matches: {(diff, episode, name, section_id)}")
         cell["item"] = english if lang == "en" else japanese
+
+    for (diff, episode, name, section_id), (expected, rate) in CELL_RATE_ERRATA.items():
+        if diff != difficulty:
+            continue
+        cell = _row(monsters[episode], name)["drops"][SECTION_IDS.index(section_id)]
+        if cell["rate"] != expected:
+            raise ValueError(f"NGC cell rate erratum no longer matches: {(diff, episode, name, section_id)}")
+        cell["rate"] = rate
 
     for (diff, episode, name), (expected, rate) in DROP_RATE_ERRATA.items():
         if diff != difficulty:

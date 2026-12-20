@@ -27,5 +27,8 @@
         "serve": {"builder": "@angular/build:dev-server", "options": {"buildTarget": "dropcharts:build:development", "host": "127.0.0.1", "port": 5173}}
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

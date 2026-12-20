@@ -77,8 +77,8 @@ export function formatRate(raw: string, version: Version, format: string): strin
 export function dropRate(drop: Drop, entry: Entry, version: Version, state: ChartState) {
   let raw = drop.rate;
   let tooltip = '';
-  if (raw && version === 'dc') {
-    raw = (parseRate(raw) * parseRate(entry.dropRate) * 100).toFixed(12).replace(/0+$/, '').replace(/\.$/, '') + '%';
+  if (raw && (version === 'dc' || version === 'ngc')) {
+    raw = (parseRate(raw) * parseRate(entry.dropRate || '0%') * 100).toFixed(12).replace(/0+$/, '').replace(/\.$/, '') + '%';
     tooltip = 'RDR = ' + formatRate(drop.rate, version, state.rate);
   } else if (raw && state.type === 'monsters') {
     const dr = parseRate(raw), dar = parseRate(entry.dropRate), rdr = dr / dar;

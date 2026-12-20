@@ -18,6 +18,9 @@ SOURCE_ITEM_NAMES = {
     "ロックガン": "Lockgun",
     "ＨＰ/ジェネレイト": "HP/Generate",
     "ＴＰ/ジェネレイト": "TP/Generate",
+    "サイキックバリア": "Psychic Barrier",
+    "キュア/ポイズン": "State/Maintenance",
+    "METEOR CUDGE": "Meteor Cudgel",
 }
 
 OUT_DIR = Path(__file__).parent.parent / "dc" / "data"

@@ -66,6 +66,15 @@ class NgcSourceAuditTest(unittest.TestCase):
             ["CURE PARALYSIS", "CURE SLOW", "CURE SHOCK", "CURE FROZEN"],
         )
         for difficulty in ("Normal", "Hard", "Very Hard", "Ultimate"):
+            falz_name = "Dark Falz?" if difficulty == "Ultimate" else "ダークファルス?"
+            olga_name = "Olga Flow?" if difficulty == "Ultimate" else "オルガ・フロウ?"
+            falz = [r for r in rows("en", difficulty, "Episode 1") if r["name"] == falz_name][0]
+            olga = [r for r in rows("en", difficulty, "Episode 2") if r["name"] == olga_name][0]
+            self.assertEqual(falz["dropRate"], "0%", difficulty)
+            self.assertEqual(olga["dropRate"], "0%", difficulty)
+        hildeblue = [r for r in rows("en", "Normal", "Episode 2") if r["name"] == "ヒルデブルー"][0]
+        self.assertEqual(hildeblue["drops"][SECTION_IDS.index("Bluefull")]["rate"], "0.000000325963%")
+        for difficulty in ("Normal", "Hard", "Very Hard", "Ultimate"):
             for episode in ("Episode 1", "Episode 2"):
                 pairs = zip(
                     (i for r in rows("en", difficulty, episode) for i in items(r)),

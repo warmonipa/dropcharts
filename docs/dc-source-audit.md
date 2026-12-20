@@ -11,7 +11,7 @@ it does not change BB or GameCube data.
 | Conditional RDR was displayed as final DR, then divided by DAR again for the tooltip | `src/app/chart/chart-model.ts`, `dropRate()`; `docs/manual-dc.md` | Display `DAR × RDR`; tooltip reads source RDR directly; Dark Falz displays 0% final DR |
 | Two incorrect rates and six missing rates in preserved input | `tools/dc_source_errata.py`; all three `dc/data/*.js` files | Verified RDR values restored, with source-drift checks on future ingestion |
 | Sixteen rate tokens contain `<`, `)` or `>` from damaged source markup | `tools/parse_dc.py`; all three `dc/data/*.js` files | Numeric percentage tokens parse and render correctly |
-| Thirteen generated cells identify different items from the v2 reference | `tools/parse_dc.py`; all three `dc/data/*.js` files; Lockgun Japanese name in `i18n_names.json` | Canonical item identities and corresponding translations restored |
+| Twenty-nine generated cells identify different items from the v2 reference | `tools/parse_dc.py`; all three `dc/data/*.js` files; Lockgun and State/Maintenance names in `i18n_names.json` | Canonical item identities and corresponding translations restored |
 | Two new tests required an unconfigured sibling repository, so CI would fail before building | `tests/test_dc_source_audit.py` | Four pinned local fixtures retain full DC coverage without an external checkout |
 
 The CI failure was missed by the first verification because the workstation
@@ -32,7 +32,7 @@ tests read local fixtures directly rather than falling back or skipping.
 
 DC `drop.rate` stores **RDR**, not final per-kill DR. The viewer now computes
 `DR = DAR × RDR` for the displayed item rate and shows source RDR in the tooltip.
-BB and GC retain their existing rate handling. The source percentages are rounded;
+NGC uses the same conversion (see [NGC source audit](ngc-source-audit.md)). BB retains its existing rate handling. The source percentages are rounded;
 display conversion does not claim exact binary probabilities.
 
 For example, Normal Dark Gunner has DAR 40% and RDR 0.219727%, giving DR
@@ -52,6 +52,9 @@ Dark Falz has DAR 0%; its stored rare items remain visible with final DR 0%.
 | Hard Sinow Gold, Viridia through Purplenum | HP/Revival | HP/Generate | `010334` |
 | Hard Sinow Gold, Pinkal through Whitill | TP/Revival | TP/Generate | `010337` |
 | Hard Dimenian, Oran | HP/Revival | HP/Generate | `010334` |
+| Normal Canadine, all except Redria | Hunter's Shell | Psychic Barrier | `01020B` |
+| Normal Bulclaw, Viridia / Skyly / Purplenum / Redria / Yellowboze | Cure/Poison | State/Maintenance | `010342` |
+| Ultimate Dark Bringer, Skyly / Whitill | METEOR CUDGE | Meteor Cudgel | `002E00` |
 
 Sixteen other rate strings contained source-markup artifacts: trailing `<`
 or `)`, or leading `>`. The DC parser removes these artifacts from numeric
@@ -68,7 +71,7 @@ languages contain the same corrected probabilities.
 
 The eight missing/incorrect numerical cells are corrected in
 `tools/dc_source_errata.py`, with expected-old-value checks that reject source
-drift. The parser resolves the four affected source item labels to their
+drift. The parser resolves the affected source item labels to their
 canonical English identities before translation. Existing spelling and naming
 differences that do not change item identity are preserved.
 

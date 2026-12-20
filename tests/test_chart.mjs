@@ -39,13 +39,19 @@ test('every platform, language, difficulty and type preserves all row/cell/drop 
     }
   }
 });
-test('DC converts conditional RDR to per-kill DR, including zero DAR and tiny rates', () => {
+test('DC and NGC convert conditional RDR to per-kill DR, including zero DAR and tiny rates', () => {
   for (const [diff, q, tooltip, rate] of [
     ['Normal', 'Dark Gunner', 'RDR = 0.22%', '0.0879%'],
     ['Ultimate', 'Dark Falz', 'RDR = 0.11%', '0%'],
     ['Normal', 'Al Rappy', 'RDR = 87.5%', '87.5%'],
     ['Ultimate', 'Sinow Blue', 'RDR = 0.000119%', '0.0000714%'],
   ]) assert.ok(allDrops(make('dc', {diff, q})).some(d => d.tooltip === tooltip && d.rate === rate));
+  for (const [diff, q, tooltip, rate] of [
+    ['Normal', 'ブーマ', 'RDR = 0.0427%', '0.012%'],
+    ['Ultimate', 'Dark Falz?', 'RDR = 1.56%', '0%'],
+    ['Ultimate', 'Olga Flow?', 'RDR = 1.56%', '0%'],
+    ['Normal', 'ヒルデブルー', 'RDR = 0.000000325963%', '0.000000325963%'],
+  ]) assert.ok(allDrops(make('ngc', {diff, q})).some(d => d.tooltip === tooltip && d.rate === rate));
   assert.equal(formatRate('0.009918212890625%', 'ngc', 'percent'), '0.00992%');
   assert.equal(formatRate('1.5625%', 'ngc', 'percent'), '1.56%');
 });
